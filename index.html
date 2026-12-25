@@ -14,6 +14,11 @@
     header.hero-banner{position:relative;max-width:1400px;margin:0 auto;width:calc(100% - 28px);overflow:hidden;background:#0f172a;border-radius:0 0 14px 14px;border:1px solid #cbd5e1;border-top:0;box-shadow:0 6px 20px #0f172a12}
     header.hero-banner::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(15,23,42,0.52) 0%,rgba(15,23,42,0.28) 46%,rgba(15,23,42,0) 74%)}
     .hero-img{display:block;width:100%;height:clamp(180px,26vw,300px);object-fit:cover;object-position:center 85%;background:#0f172a}
+    @media (max-width:640px){
+      header.hero-banner::after{background:linear-gradient(180deg,rgba(15,23,42,0.58) 0%,rgba(15,23,42,0.18) 65%,rgba(15,23,42,0) 100%)}
+      .hero-img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center center;background:#0f172a}
+      .banner-card img{height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;background:#0f172a}
+    }
     .hero-text-overlay{position:absolute;left:22px;top:16px;z-index:4;pointer-events:none;color:#facc15;display:flex;flex-direction:column;align-items:flex-start;width:min(54%,calc(100% - 170px));max-width:min(54%,calc(100% - 170px))}
     .hero-text-overlay .ht-title{font-size:clamp(17px,2.2vw,28px);font-weight:900;line-height:1.12;letter-spacing:0.3px;text-transform:uppercase;color:#facc15;margin:0 0 6px;display:block;width:100%;border-bottom:0;padding-bottom:0;white-space:normal;overflow-wrap:break-word;word-break:break-word;-webkit-text-stroke:1px #1c1917;text-shadow:0 2px 0 #1c1917,0 4px 12px #000000d9}
     .hero-text-overlay .ht-sub{font-size:clamp(15px,2.05vw,26px);font-weight:900;line-height:1.14;letter-spacing:0.3px;text-transform:uppercase;color:#facc15;margin:0;background:none;border-left:0;border-radius:0;display:block;padding:0;white-space:normal;overflow-wrap:break-word;word-break:break-word;max-width:100%;-webkit-text-stroke:0.9px #1c1917;text-shadow:0 2px 0 #1c1917,0 4px 12px #000000d9}
@@ -2339,7 +2344,7 @@ let stateData = structuredClone ? structuredClone(SEED_DATA) : JSON.parse(JSON.s
 let dirtyLevels = new Set();
 let searchTimer = null;
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbyY0i-G5FkFNQbDBmMT0sQcD8waVRjFapy4r_46nbCx7j9k5tfB6HyVtnSfNlHqHD2a/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycby1Kh-JHGISIqfbVcRRzDLUxslr0GWNUKlRF4_pCPFLrXiczATZvyCGS9IkEssbsdQH/exec';
 
 function callServer(name, ...args){
   return new Promise((res, rej) => {
